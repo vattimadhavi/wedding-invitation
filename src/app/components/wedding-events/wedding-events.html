@@ -1,0 +1,25 @@
+<section class="events-section">
+  <div class="events-header">
+    <span class="emoji" aria-hidden="true">&#127881;</span>
+    <h2 class="events-title">Wedding Events</h2>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-heart">&#9829;</span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <ul class="events-list">
+    @for (event of events; track $index) {
+      <li class="event-item">
+        <div class="event-row">
+          <h3 class="event-script">{{ event.name }}</h3>
+          <p class="event-meta">
+            {{ event.date }} &bull; {{ event.time }}
+            @if (event.venue) { <span> at {{ event.venue }}</span> }
+          </p>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

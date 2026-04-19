@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.invitation {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Floating mute / unmute button (top-right)
+.music-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 110, 121, 0.35);
+  background: rgba(255, 248, 245, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--rose-gold);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px -8px rgba(139, 80, 87, 0.4);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  animation: fadeIn 0.5s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  &.is-muted {
+    color: var(--rose-gold-dark);
+    background: rgba(255, 248, 245, 0.75);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

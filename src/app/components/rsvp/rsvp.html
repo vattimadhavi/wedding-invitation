@@ -1,0 +1,91 @@
+<section class="rsvp" id="rsvp">
+  <div class="section-header">
+    <p class="section-subtitle">We'd Love To Hear From You</p>
+    <h2 class="section-title">RSVP</h2>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond">&#9830;</span>
+      <span class="ornament-line"></span>
+    </div>
+    <p class="rsvp-note">Kindly respond by September 1st, 2026</p>
+  </div>
+
+  @if (!submitted) {
+    <form class="rsvp-form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name</label>
+        <input
+          class="form-input"
+          type="text"
+          id="name"
+          [(ngModel)]="formData.name"
+          name="name"
+          placeholder="Your full name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="email"
+          [(ngModel)]="formData.email"
+          name="email"
+          placeholder="your@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Will you attend?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="attending" value="yes" [(ngModel)]="formData.attending" />
+            <span class="radio-custom"></span>
+            <span class="radio-text">Joyfully Accept</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="no" [(ngModel)]="formData.attending" />
+            <span class="radio-custom"></span>
+            <span class="radio-text">Respectfully Decline</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="guests">Number of Guests</label>
+        <select class="form-input form-select" id="guests" [(ngModel)]="formData.guests" name="guests">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">Message for the Couple</label>
+        <textarea
+          class="form-input form-textarea"
+          id="message"
+          [(ngModel)]="formData.message"
+          name="message"
+          placeholder="Share your wishes..."
+          rows="4"
+        ></textarea>
+      </div>
+
+      <button class="submit-btn" type="submit">
+        <span>Send RSVP</span>
+        <span class="btn-icon">&#10084;</span>
+      </button>
+    </form>
+  } @else {
+    <div class="success-message">
+      <span class="success-icon">&#10084;</span>
+      <h3 class="success-title">Thank You!</h3>
+      <p class="success-text">Your RSVP has been received. We can't wait to celebrate with you!</p>
+    </div>
+  }
+</section>

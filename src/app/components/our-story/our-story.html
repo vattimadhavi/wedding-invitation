@@ -1,0 +1,27 @@
+<section class="our-story" id="our-story">
+  <div class="section-header">
+    <p class="section-subtitle">Our Love Story</p>
+    <h2 class="section-title">How It All Began</h2>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond">&#9830;</span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <div class="timeline">
+    @for (event of storyEvents; track event.title) {
+      <div class="timeline-item" [class.reverse]="$even">
+        <div class="timeline-content">
+          <span class="timeline-date">{{ event.date }}</span>
+          <h3 class="timeline-title">{{ event.title }}</h3>
+          <p class="timeline-description">{{ event.description }}</p>
+        </div>
+        <div class="timeline-dot">
+          <span class="dot-icon">{{ event.icon }}</span>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+    }
+  </div>
+</section>

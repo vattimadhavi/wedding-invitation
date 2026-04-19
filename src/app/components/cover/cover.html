@@ -1,0 +1,45 @@
+<div class="cover" [class.is-opening]="isOpening" [class.is-opened]="isOpened">
+  <!-- Top half — slides up -->
+  <div class="panel panel--top">
+    <div class="panel-inner panel-inner--top">
+      <h1 class="cover-title">You're Invited</h1>
+    </div>
+  </div>
+
+  <!-- Bottom half — slides down -->
+  <div class="panel panel--bottom">
+    <div class="panel-inner panel-inner--bottom">
+      <button
+        type="button"
+        class="seal"
+        [class.is-pulsing]="isOpening"
+        [disabled]="isOpening"
+        (click)="open()"
+        aria-label="Tap to open invitation"
+      >
+        <span class="seal-ring"></span>
+        <span class="seal-content">
+          <span class="seal-heart">&#9829;</span>
+          <span class="seal-label">TAP TO OPEN</span>
+        </span>
+      </button>
+
+      <p class="cover-hint">tap the seal to open</p>
+    </div>
+  </div>
+
+  <!-- Particles burst out from the seam center when the seal breaks -->
+  <div class="burst" [class.is-active]="isOpening">
+    @for (dot of dots; track $index) {
+      <span
+        class="dot"
+        [style.--dx.px]="dot.dx"
+        [style.--dy.px]="dot.dy"
+        [style.width.px]="dot.size"
+        [style.height.px]="dot.size"
+        [style.animation-delay]="dot.delay + 's'"
+        [style.animation-duration]="dot.duration + 's'"
+      ></span>
+    }
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <p class="section-subtitle">Precious Moments</p>
+    <h2 class="section-title">Our Gallery</h2>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond">&#9830;</span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    @for (photo of photos; track photo.caption) {
+      <div class="gallery-item" [class]="'gallery-item size-' + photo.size">
+        <div class="gallery-placeholder" [style.background]="photo.gradient">
+          <span class="gallery-icon">{{ photo.icon }}</span>
+          <span class="gallery-caption">{{ photo.caption }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<section class="hero">
+  <!-- Full-bleed background photo -->
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Floating petals -->
+  <div class="petals-container" aria-hidden="true">
+    @for (petal of petals; track $index) {
+      <div
+        class="petal"
+        [style.left.%]="petal.left"
+        [style.animation-delay]="petal.delay + 's'"
+        [style.animation-duration]="petal.duration + 's'"
+        [style.font-size]="petal.size + 'px'"
+      >&#10047;</div>
+    }
+  </div>
+
+  <div class="hero-content" [class.visible]="isVisible">
+    <span class="heart-top" aria-hidden="true">&#9829;</span>
+
+    <p class="hero-tagline">We're getting married</p>
+
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-heart">&#9829;</span>
+      <span class="ornament-line"></span>
+    </div>
+
+    <h1 class="couple-names">
+      <span class="name">Prabhakar</span>
+      <span class="ampersand">&amp;</span>
+      <span class="name">Madhavi</span>
+    </h1>
+  </div>
+
+  <div class="scroll-indicator" (click)="scrollToNext()">
+    <span class="scroll-text">Scroll</span>
+    <span class="scroll-arrow" aria-hidden="true">&#8964;</span>
+  </div>
+</section>

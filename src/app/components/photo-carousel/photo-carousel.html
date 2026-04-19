@@ -1,0 +1,28 @@
+<section class="carousel-section">
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-heart">&#9829;</span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <div class="carousel">
+    @for (img of images; track $index) {
+      <div class="slide" [class.is-active]="$index === currentIndex()">
+        <img class="slide-bg" [src]="img" alt="" aria-hidden="true" loading="lazy" />
+        <img class="slide-photo" [src]="img" alt="" loading="lazy" />
+      </div>
+    }
+
+    <div class="dots">
+      @for (img of images; track $index) {
+        <button
+          type="button"
+          class="dot"
+          [class.is-active]="$index === currentIndex()"
+          (click)="goTo($index)"
+          [attr.aria-label]="'Go to slide ' + ($index + 1)"
+        ></button>
+      }
+    </div>
+  </div>
+</section>

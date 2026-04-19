@@ -1,0 +1,119 @@
+.carousel-section {
+  padding: clamp(3rem, 7vw, 5rem) 2rem;
+  background: var(--cream);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 2.5rem;
+
+  .ornament-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold-light), transparent);
+  }
+
+  .ornament-heart {
+    color: var(--rose-gold);
+    font-size: 0.8rem;
+  }
+}
+
+.carousel {
+  position: relative;
+  width: min(1200px, 92%);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -30px rgba(139, 80, 87, 0.4);
+  background: var(--blush);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+
+  &.is-active {
+    opacity: 1;
+    pointer-events: auto;
+
+    .slide-bg    { animation: bgDrift 2s ease-out forwards; }
+    .slide-photo { animation: kenBurns 2s ease-out forwards; }
+  }
+
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(24px) brightness(0.85);
+    transform: scale(1.08);
+  }
+
+  .slide-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transform-origin: center;
+  }
+}
+
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1%, -0.5%); }
+}
+
+@keyframes bgDrift {
+  0%   { transform: scale(1.08); }
+  100% { transform: scale(1.18); }
+}
+
+.dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 999px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease, border-radius 0.3s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.95); }
+
+  &.is-active {
+    background: var(--rose-gold);
+    width: 22px;
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel { aspect-ratio: 4 / 3; }
+  .ornament .ornament-line { width: 50px; }
+  .dots { bottom: 12px; }
+}

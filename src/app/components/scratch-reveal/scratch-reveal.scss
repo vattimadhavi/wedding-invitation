@@ -1,0 +1,154 @@
+.scratch-section {
+  position: relative;
+  padding: clamp(3rem, 8vw, 6rem) 2rem;
+  background: var(--blush);
+  text-align: center;
+  overflow: hidden;
+}
+
+.scratch-title {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  color: var(--rose-gold);
+  margin: 0 0 1rem;
+  transition: color 0.6s ease;
+
+  &.is-revealed { color: var(--rose-gold-dark); }
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 3rem;
+
+  .ornament-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold-light), transparent);
+  }
+
+  .ornament-heart {
+    color: var(--rose-gold);
+    font-size: 0.7rem;
+  }
+}
+
+.scratch-wrapper {
+  position: relative;
+  width: min(480px, 90%);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -25px rgba(139, 80, 87, 0.35);
+}
+
+// ===== Revealed content card =====
+.reveal-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.invite-label {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  color: var(--rose-gold);
+  margin: 0 0 0.25rem;
+}
+
+.event-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.event-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--rose-gold);
+  margin: 0.15rem 0 0;
+}
+
+.event-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0;
+  letter-spacing: 1px;
+}
+
+// ===== Scratchable canvas =====
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.6s ease;
+
+  &:active { cursor: grabbing; }
+
+  &.is-revealed {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+// ===== Confetti =====
+.confetti {
+  position: absolute;
+  inset: -40% -20% -40% -20%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.piece {
+  --rot: 0deg;
+  --drift: 0px;
+  position: absolute;
+  top: -10%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: confettiFall ease-in forwards;
+  will-change: transform, opacity;
+}
+
+.piece.piece--bar {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), 130vh, 0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .ornament { margin-bottom: 2rem; }
+  .scratch-wrapper { aspect-ratio: 4 / 3; }
+}

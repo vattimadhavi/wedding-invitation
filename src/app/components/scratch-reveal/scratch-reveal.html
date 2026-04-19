@@ -1,0 +1,50 @@
+<section class="scratch-section">
+  <h2 class="scratch-title" [class.is-revealed]="revealed">
+    {{ revealed ? 'Our forever begins' : 'Scratch to Reveal' }}
+  </h2>
+
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-heart">&#9829;</span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <div class="scratch-wrapper">
+    <!-- Revealed content (behind) -->
+    <div class="reveal-card">
+      <p class="invite-label">You're Invited!</p>
+      <h3 class="event-date">May 10, 2026</h3>
+      <p class="event-day">Sunday</p>
+      <p class="event-time">10:19 PM</p>
+    </div>
+
+    <!-- Scratchable gold overlay -->
+    <canvas
+      #canvas
+      class="scratch-canvas"
+      [class.is-revealed]="revealed"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp()"
+      (pointerleave)="onPointerUp()"
+      (pointercancel)="onPointerUp()"
+    ></canvas>
+
+    @if (revealed) {
+      <div class="confetti" aria-hidden="true">
+        @for (piece of confetti; track $index) {
+          <span
+            class="piece"
+            [class.piece--bar]="piece.shape === 'bar'"
+            [style.left.%]="piece.left"
+            [style.background]="piece.color"
+            [style.animation-delay]="piece.delay + 's'"
+            [style.animation-duration]="piece.duration + 's'"
+            [style.--rot]="piece.rotation + 'deg'"
+            [style.--drift.px]="piece.drift"
+          ></span>
+        }
+      </div>
+    }
+  </div>
+</section>

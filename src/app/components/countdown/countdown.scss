@@ -1,0 +1,156 @@
+.countdown {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: var(--white);
+  position: relative;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold-light), transparent);
+  }
+  &::before { top: 0; }
+  &::after { bottom: 0; }
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: var(--rose-gold);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 1rem;
+
+  .ornament-line {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold-light), transparent);
+  }
+
+  .ornament-diamond {
+    color: var(--rose-gold);
+    font-size: 0.5rem;
+    opacity: 0.7;
+  }
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
+  border-radius: 12px;
+  border: 1px solid var(--rose-gold-light);
+  box-shadow: 0 4px 20px rgba(183, 110, 121, 0.08);
+}
+
+.time-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  color: var(--rose-gold);
+  line-height: 1;
+}
+
+.time-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+}
+
+.time-separator {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--rose-gold-light);
+  align-self: flex-start;
+  padding-top: 1.5rem;
+}
+
+.countdown-date {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--text-light);
+  margin-top: 2.5rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .countdown { padding: 3rem 1rem; }
+  .section-subtitle { font-size: 1.3rem; }
+  .section-title { font-size: 1.15rem; letter-spacing: 1px; }
+
+  .countdown-timer {
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+    max-width: 100%;
+  }
+
+  .time-block {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 0.75rem 0.35rem;
+    border-radius: 10px;
+  }
+
+  .time-value {
+    font-size: clamp(1.15rem, 5.5vw, 1.5rem);
+  }
+
+  .time-label {
+    font-size: 0.55rem;
+    letter-spacing: 1.5px;
+    margin-top: 0.3rem;
+  }
+
+  .time-separator {
+    font-size: 1rem;
+    padding-top: 0.85rem;
+  }
+
+  .countdown-date {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .time-label { font-size: 0.5rem; letter-spacing: 1px; }
+  .time-separator { display: none; }
+}

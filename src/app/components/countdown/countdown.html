@@ -1,0 +1,35 @@
+<section class="countdown" id="countdown">
+  <div class="section-header">
+    <p class="section-subtitle">Save The Date</p>
+    <h2 class="section-title">Counting Down To Our Big Day</h2>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-diamond">&#9830;</span>
+      <span class="ornament-line"></span>
+    </div>
+  </div>
+
+  <div class="countdown-timer">
+    <div class="time-block">
+      <span class="time-value">{{ days() }}</span>
+      <span class="time-label">Days</span>
+    </div>
+    <div class="time-separator">:</div>
+    <div class="time-block">
+      <span class="time-value">{{ hours() }}</span>
+      <span class="time-label">Hours</span>
+    </div>
+    <div class="time-separator">:</div>
+    <div class="time-block">
+      <span class="time-value">{{ minutes() }}</span>
+      <span class="time-label">Minutes</span>
+    </div>
+    <div class="time-separator">:</div>
+    <div class="time-block">
+      <span class="time-value">{{ seconds() }}</span>
+      <span class="time-label">Seconds</span>
+    </div>
+  </div>
+
+  <p class="countdown-date">May 10, 2026 &bull; 10:19 PM</p>
+</section>
